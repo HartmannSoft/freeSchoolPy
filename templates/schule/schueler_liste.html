@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titel %}Schüler:innen{% endblock %}
+{% block inhalt %}
+  <h1>Schüler:innen</h1>
+  <table>
+    <thead><tr><th>Name</th><th>Lerngruppe</th></tr></thead>
+    <tbody>
+      {% for schueler in schueler_liste %}
+        <tr>
+          <td><a href="{% url 'schule:schueler_detail' pk=schueler.pk %}">{{ schueler }}</a></td>
+          <td>{{ schueler.lerngruppe }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2">Keine Einträge.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

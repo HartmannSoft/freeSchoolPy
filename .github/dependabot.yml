@@ -1,0 +1,18 @@
+# Schlägt jede Woche Sicherheits- und Versionsupdates als Pull Request vor.
+# Jeder dieser Pull Requests muss die komplette Prüfpipeline bestehen.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /requirements
+    schedule:
+      interval: weekly
+    # Django nur innerhalb der LTS-Reihe aktualisieren; der Sprung zur
+    # nächsten LTS-Version ist eine eigene, geplante Aufgabe.
+    ignore:
+      - dependency-name: django
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    open-pull-requests-limit: 10
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

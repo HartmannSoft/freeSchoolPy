@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titel %}{{ schueler }} bearbeiten{% endblock %}
+{% block inhalt %}
+  <h1>{{ schueler }} bearbeiten</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ formular.as_p }}
+    <button type="submit">Speichern</button>
+  </form>
+{% endblock %}

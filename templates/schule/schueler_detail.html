@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titel %}{{ schueler }}{% endblock %}
+{% block inhalt %}
+  <h1>{{ schueler }}</h1>
+  <dl>
+    <dt>Vorname</dt><dd>{{ schueler.vorname }}</dd>
+    <dt>Nachname</dt><dd>{{ schueler.nachname }}</dd>
+    <dt>Lerngruppe</dt><dd>{{ schueler.lerngruppe }}</dd>
+  </dl>
+  {% if darf_bearbeiten %}<a href="{% url 'schule:schueler_bearbeiten' pk=schueler.pk %}">Bearbeiten</a>{% endif %}
+{% endblock %}

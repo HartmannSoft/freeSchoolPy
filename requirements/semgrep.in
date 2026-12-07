@@ -1,0 +1,3 @@
+# Semgrep (Sicherheitsscanner) in eigener Datei, weil es viele eigene
+# Abhängigkeiten mitbringt. Läuft nur in der CI-Pipeline.
+semgrep

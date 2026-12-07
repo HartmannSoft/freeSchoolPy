@@ -1,0 +1,23 @@
+# =============================================================================
+#  GESCHÜTZTE DATEIEN
+#  Änderungen an diesen Dateien brauchen die Freigabe der Prompt-Person.
+#  Ersetze @PROMPT-PERSON durch deinen GitHub-Benutzernamen und aktiviere in
+#  den Branch-Regeln "Require review from Code Owners" (siehe README.md).
+# =============================================================================
+/AGENTS.md                         @PROMPT-PERSON
+/CLAUDE.md                         @PROMPT-PERSON
+/.github/                          @PROMPT-PERSON
+/security/                         @PROMPT-PERSON
+/scripts/                          @PROMPT-PERSON
+/pyproject.toml                    @PROMPT-PERSON
+/requirements/                     @PROMPT-PERSON
+/.secrets.baseline                 @PROMPT-PERSON
+/config/settings/                  @PROMPT-PERSON
+/konten/middleware.py              @PROMPT-PERSON
+/konten/management/                @PROMPT-PERSON
+/schule/rechte.py                  @PROMPT-PERSON
+/tests/conftest.py                 @PROMPT-PERSON
+/tests/test_rechte_matrix.py       @PROMPT-PERSON
+/tests/test_sicherheit_einstellungen.py  @PROMPT-PERSON
+/tests/test_pruefskripte.py        @PROMPT-PERSON
+/docs/ki-pruefung/                 @PROMPT-PERSON

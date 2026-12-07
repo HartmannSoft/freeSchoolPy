@@ -1,0 +1,8 @@
+# Laufzeit-Abhängigkeiten der Anwendung.
+# Jede Zeile hier MUSS auch in security/erlaubte-pakete.txt stehen.
+# Nach jeder Änderung: scripts/abhaengigkeiten-sperren.sh ausführen.
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+gunicorn>=23
+# Erlaubt Typangaben wie ModelAdmin[Schueler] (für die strenge Typprüfung).
+django-stubs-ext>=5.2,<5.3

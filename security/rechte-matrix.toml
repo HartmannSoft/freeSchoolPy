@@ -1,0 +1,128 @@
+# =============================================================================
+#  RECHTE-MATRIX: Wer darf welche Seite sehen oder benutzen?
+# =============================================================================
+#
+#  GESCHÜTZTE DATEI: Jede Änderung braucht die Freigabe der Prompt-Person.
+#  Diese Tabelle ist der Vertrag. Die Tests unter tests/test_rechte_matrix.py
+#  prüfen automatisch JEDE Kombination aus Seite und Rolle gegen diese Tabelle.
+#  Eine Seite, die hier fehlt, lässt die Tests scheitern.
+#
+#  Rollen (Spalten):
+#    anonym        = nicht angemeldet
+#    ohne_rolle    = angemeldet, aber keiner Rolle zugeordnet
+#    lehrkraft     = Lehrkraft (sieht nur eigene Lerngruppen)
+#    verwaltung    = Schulbüro
+#    schulleitung  = Schulleitung
+#
+#  Werte:
+#    "ja"        = erlaubt
+#    "nein"      = verboten (403, 404, 405 oder Umleitung zur Admin-Anmeldung)
+#    "eigene"    = nur eigene Datensätze (z. B. Schüler:innen der eigenen
+#                  Lerngruppe). Nur bei art = "liste" oder "detail".
+#    "anmelden"  = nur für Spalte anonym: muss zur Anmeldung umleiten
+#
+#  Arten:
+#    "seite"   = einfache Seite ohne Datensatzbezug
+#    "liste"   = Liste von Datensätzen (geprüft wird auch, WELCHE erscheinen)
+#    "detail"  = ein einzelner Datensatz, URL enthält <int:pk>
+#
+#  objekt: Name des Testobjekts aus tests/conftest.py (Fixture testwelt),
+#          Pflicht bei "liste" und "detail".
+# =============================================================================
+
+# URL-Namensräume, die nicht einzeln aufgeführt werden. Der Django-Admin hat
+# ein eigenes Rechtesystem (nur Konten mit is_staff + Modellrechte). Er wird
+# über den Eintrag "admin:index" unten stellvertretend geprüft.
+ausgenommene_namensraeume = ["admin"]
+
+[[seite]]
+url = "login"
+beschreibung = "Anmeldeseite"
+art = "seite"
+methode = "GET"
+anonym = "ja"
+ohne_rolle = "ja"
+lehrkraft = "ja"
+verwaltung = "ja"
+schulleitung = "ja"
+
+[[seite]]
+url = "logout"
+beschreibung = "Abmelden"
+art = "seite"
+methode = "POST"
+anonym = "anmelden"
+ohne_rolle = "ja"
+lehrkraft = "ja"
+verwaltung = "ja"
+schulleitung = "ja"
+
+[[seite]]
+url = "schule:startseite"
+beschreibung = "Startseite nach der Anmeldung"
+art = "seite"
+methode = "GET"
+anonym = "anmelden"
+ohne_rolle = "ja"
+lehrkraft = "ja"
+verwaltung = "ja"
+schulleitung = "ja"
+
+[[seite]]
+url = "schule:schueler_liste"
+beschreibung = "Liste der Schüler:innen"
+art = "liste"
+objekt = "schueler"
+methode = "GET"
+anonym = "anmelden"
+ohne_rolle = "nein"
+lehrkraft = "eigene"
+verwaltung = "ja"
+schulleitung = "ja"
+
+[[seite]]
+url = "schule:schueler_detail"
+beschreibung = "Detailansicht einer Schülerin / eines Schülers"
+art = "detail"
+objekt = "schueler"
+methode = "GET"
+anonym = "anmelden"
+ohne_rolle = "nein"
+lehrkraft = "eigene"
+verwaltung = "ja"
+schulleitung = "ja"
+
+[[seite]]
+url = "schule:schueler_bearbeiten"
+beschreibung = "Formular zum Bearbeiten (anzeigen)"
+art = "detail"
+objekt = "schueler"
+methode = "GET"
+anonym = "anmelden"
+ohne_rolle = "nein"
+lehrkraft = "nein"
+verwaltung = "ja"
+schulleitung = "nein"
+
+[[seite]]
+url = "schule:schueler_bearbeiten"
+beschreibung = "Formular zum Bearbeiten (absenden)"
+art = "detail"
+objekt = "schueler"
+methode = "POST"
+anonym = "anmelden"
+ohne_rolle = "nein"
+lehrkraft = "nein"
+verwaltung = "ja"
+schulleitung = "nein"
+
+[[seite]]
+url = "admin:index"
+beschreibung = "Django-Admin (nur Schulbüro)"
+art = "seite"
+methode = "GET"
+anonym = "anmelden"
+ohne_rolle = "nein"
+lehrkraft = "nein"
+verwaltung = "ja"
+schulleitung = "nein"
