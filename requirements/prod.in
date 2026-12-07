@@ -5,4 +5,4 @@ Django>=5.2,<5.3
 psycopg[binary]>=3.2,<4
 gunicorn>=23
 # Erlaubt Typangaben wie ModelAdmin[Schueler] (für die strenge Typprüfung).
-django-stubs-ext>=5.2,<5.3
+django-stubs-ext>=6.1.2,<6.2
