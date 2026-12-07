@@ -1,0 +1,74 @@
+# =============================================================================
+#  PRÜFPIPELINE: läuft bei jedem Pull Request und jeder Änderung an main.
+#  Nur wenn ALLE Jobs grün sind, darf ein Pull Request zusammengeführt werden
+#  (in GitHub als "Required status checks" eintragen, siehe README.md).
+#
+#  GESCHÜTZTE DATEI: Änderungen nur mit Freigabe der Prompt-Person.
+#  Fremde Actions sind auf eine feste Commit-Prüfsumme (SHA) festgelegt.
+# =============================================================================
+name: Pruefung
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Alle Pruefungen (scripts/pruefen.sh)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: schule
+          POSTGRES_PASSWORD: nur-fuer-ci
+          POSTGRES_DB: schule
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U schule"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Tests laufen gegen echtes PostgreSQL wie in der Produktion.
+      POSTGRES_DB: schule
+      POSTGRES_USER: schule
+      POSTGRES_PASSWORD: nur-fuer-ci
+      POSTGRES_HOST: localhost
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Abhaengigkeiten installieren (nur mit passenden Pruefsummen)
+        run: python -m pip install --require-hashes --no-deps -r requirements/dev.txt
+      - name: Alle Pruefungen
+        run: bash scripts/pruefen.sh
+
+  semgrep:
+    name: Sicherheitsscanner Semgrep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Semgrep installieren (nur mit passenden Pruefsummen)
+        run: python -m pip install --require-hashes --no-deps -r requirements/semgrep.txt
+      - name: Semgrep mit Django-, Python- und Geheimnis-Regeln
+        run: >-
+          semgrep scan --error --metrics=off
+          --config p/django --config p/python --config p/secrets
+          --exclude mutants --exclude requirements --exclude .secrets.baseline

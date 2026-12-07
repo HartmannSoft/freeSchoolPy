@@ -1,0 +1,13 @@
+# Entwicklungs- und Prüfwerkzeuge (laufen nie auf dem Produktionsserver).
+# Jede Zeile hier MUSS auch in security/erlaubte-pakete.txt stehen.
+-r prod.in
+pytest
+pytest-django
+pytest-cov
+ruff
+django-stubs[compatible-mypy]>=5.2,<5.3
+bandit
+pip-audit
+detect-secrets
+mutmut
+pip-tools

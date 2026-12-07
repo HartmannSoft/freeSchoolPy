@@ -1,0 +1,77 @@
+# GESCHÜTZTE DATEI: Hier stehen die Prüfregeln. Änderungen nur mit Freigabe
+# der Prompt-Person (siehe AGENTS.md). Regeln dürfen nie gelockert werden,
+# damit ein Test oder eine Prüfung "grün" wird.
+
+[project]
+name = "schulverwaltung"
+version = "0.1.0"
+requires-python = ">=3.13"
+
+# --- Lint & Formatierung -----------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*/migrations/*", "mutants"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "B", "UP", "S", "DJ", "SIM", "RUF", "PT", "N", "C4",
+  "PIE", "RET", "ARG", "T20", "BLE", "DTZ", "ERA",
+]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # Deutsche Texte mit Typografie (– „ “) sind erlaubt.
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Einstellungsdateien erben bewusst per "import *".
+"config/settings/*.py" = ["F403", "F405"]
+"tests/**" = ["S101", "S105", "S106", "ARG001"]  # ARG001: pytest-Fixtures wie "db"
+# Die Prüfskripte geben ihr Ergebnis auf der Konsole aus.
+"scripts/**" = ["T201"]
+
+# --- Typprüfung -----------------------------------------------------------
+[tool.mypy]
+strict = true
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main"]
+exclude = ["/migrations/", "^mutants/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+# --- Tests ---------------------------------------------------------------------
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["tests"]
+addopts = [
+  "--strict-markers",
+  "--cov=config", "--cov=konten", "--cov=schule", "--cov=scripts",
+  "--cov-branch",
+  "--cov-report=term-missing:skip-covered",
+  "--cov-fail-under=95",
+]
+# Jede Warnung (z. B. veraltete Django-Funktionen) gilt als Fehler.
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+omit = ["*/migrations/*", "config/wsgi.py", "config/settings/dev.py"]
+
+# --- Sicherheitsscanner ------------------------------------------------------
+[tool.bandit]
+exclude_dirs = ["tests", "mutants"]
+
+# --- Mutationstests (wöchentlich) --------------------------------------------
+# Verändert den Code absichtlich (z. B. "==" zu "!=") und prüft, ob die Tests
+# das bemerken. Überlebende Mutanten zeigen Lücken in den Tests.
+[tool.mutmut]
+source_paths = ["schule/", "konten/"]
+do_not_mutate = ["*/migrations/*"]
+also_copy = [
+  "config/", "templates/", "static/", "security/", "scripts/", "requirements/", "manage.py",
+]
+pytest_add_cli_args = [
+  "-p", "no:cacheprovider", "--no-cov", "-q",
+  # Der mutierte Code enthält von mutmut erzeugte Hilfszeilen, die diese
+  # Projekt-Selbstprüfung beanstanden würde. In der normalen Pipeline läuft sie.
+  "--deselect", "tests/test_pruefskripte.py::test_echtes_projekt_ist_sauber",
+]

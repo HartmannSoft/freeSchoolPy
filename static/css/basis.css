@@ -1,0 +1,12 @@
+/* Schlichtes Grundlayout. Keine externen Schriften oder Ressourcen (CSP). */
+body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+.kopf { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.5rem; background: #1f3a5f; }
+.kopf a, .kopf button { color: #fff; }
+.marke { font-weight: 600; text-decoration: none; }
+nav { display: flex; gap: 1rem; align-items: center; }
+.abmelden button { background: none; border: 1px solid #fff; border-radius: 4px; padding: 0.25rem 0.75rem; cursor: pointer; }
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; }
+.meldungen { list-style: none; padding: 0.75rem 1rem; background: #e6f4ea; border-radius: 4px; }
+.fehler { color: #b00020; }

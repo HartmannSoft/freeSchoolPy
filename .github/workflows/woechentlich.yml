@@ -1,0 +1,66 @@
+# =============================================================================
+#  WÖCHENTLICHE PRÜFUNGEN (auch ohne Code-Änderung, weil täglich neue
+#  Sicherheitslücken in fremden Paketen bekannt werden).
+#
+#  GESCHÜTZTE DATEI: Änderungen nur mit Freigabe der Prompt-Person.
+# =============================================================================
+name: Woechentlich
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"  # montags 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  luecken:
+    name: Neue Sicherheitsluecken in Abhaengigkeiten
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --require-hashes --no-deps -r requirements/dev.txt
+      - run: >-
+          pip-audit --strict --disable-pip --require-hashes
+          -r requirements/prod.txt -r requirements/dev.txt
+
+  mutation:
+    name: Mutationstests (finden Luecken in den Tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --require-hashes --no-deps -r requirements/dev.txt
+      - run: mutmut run --max-children 4
+      - name: Ueberlebende Mutanten auswerten
+        run: mutmut results | python -m scripts.mutanten_pruefen
+
+  angriff:
+    name: Automatischer Angriffstest (OWASP ZAP) gegen die Testumgebung
+    # Läuft nur, wenn in GitHub die Variable STAGING_URL gesetzt ist
+    # (Settings > Secrets and variables > Actions > Variables).
+    if: ${{ vars.STAGING_URL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25  # v0.15.0
+        with:
+          target: ${{ vars.STAGING_URL }}
+          allow_issue_writing: false
+          fail_action: true
+          artifact_name: zap-bericht

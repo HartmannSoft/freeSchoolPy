@@ -1,0 +1,30 @@
+# =============================================================================
+#  ERLAUBTE PAKETE
+# =============================================================================
+#  GESCHÜTZTE DATEI: Neue Pakete nur mit Freigabe der Prompt-Person.
+#
+#  Bevor ein Paket hier eingetragen wird, prüft die KI und dokumentiert im
+#  Pull Request: Gibt es das Paket wirklich (PyPI-Seite, Quellcode)? Wie alt,
+#  wie verbreitet, wer pflegt es? Geht es auch ohne?
+# =============================================================================
+
+# Laufzeit (requirements/prod.in)
+django
+psycopg
+gunicorn
+django-stubs-ext
+
+# Entwicklung und Prüfung (requirements/dev.in)
+pytest
+pytest-django
+pytest-cov
+ruff
+django-stubs
+bandit
+pip-audit
+detect-secrets
+mutmut
+pip-tools
+
+# CI-Sicherheitsscanner (requirements/semgrep.in)
+semgrep

@@ -1,0 +1,25 @@
+# =============================================================================
+#  GLEICHWERTIGE MUTANTEN
+# =============================================================================
+#  GESCHÜTZTE DATEI: Einträge nur mit Freigabe der Prompt-Person.
+#
+#  Manche Code-Änderungen der Mutationstests verändern das Verhalten gar
+#  nicht (z. B. Groß-/Kleinschreibung von HTTP-Headern). Kein Test kann sie
+#  erkennen. Nur solche Mutanten dürfen hier stehen, jeweils mit Begründung.
+# =============================================================================
+
+# Standardwert False -> None: beide gelten als "falsch", Verhalten identisch.
+schule.rechte.x_hat_rolle__mutmut_5
+schule.rechte.x_hat_rolle__mutmut_15
+
+# HTTP-Header-Namen sind unabhängig von Groß-/Kleinschreibung.
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_5
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_6
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_9
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_10
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_15
+konten.middleware.xǁSicherheitsHeaderMiddlewareǁ__call____mutmut_16
+
+# Der Rechte-Codename ist im Projekt eindeutig; die zusätzliche App-Angabe
+# ändert das Ergebnis nicht.
+konten.management.commands.rollen_einrichten.xǁCommandǁhandle__mutmut_14

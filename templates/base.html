@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titel %}Schulverwaltung{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/basis.css' %}">
+</head>
+<body>
+  <header class="kopf">
+    <a href="{% url 'schule:startseite' %}" class="marke">Schulverwaltung</a>
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'schule:schueler_liste' %}">Schüler:innen</a>
+        <form method="post" action="{% url 'logout' %}" class="abmelden">
+          {% csrf_token %}
+          <button type="submit">Abmelden</button>
+        </form>
+      </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% if messages %}
+      <ul class="meldungen">
+        {% for meldung in messages %}<li>{{ meldung }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block inhalt %}{% endblock %}
+  </main>
+</body>
+</html>
