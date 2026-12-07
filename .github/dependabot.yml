@@ -6,10 +6,15 @@ updates:
     directory: /requirements
     schedule:
       interval: weekly
-    # Django nur innerhalb der LTS-Reihe aktualisieren; der Sprung zur
+    # Django und die zugehörigen Typ-Pakete bleiben in der LTS-Reihe 5.2.
+    # Nur Fehlerbehebungen (5.2.x) kommen automatisch. Der Sprung zur
     # nächsten LTS-Version ist eine eigene, geplante Aufgabe.
     ignore:
       - dependency-name: django
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: django-stubs
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: django-stubs-ext
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     open-pull-requests-limit: 10
   - package-ecosystem: github-actions
