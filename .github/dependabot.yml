@@ -1,14 +1,10 @@
-# Schlägt jede Woche Sicherheits- und Versionsupdates als Pull Request vor.
-# Jeder dieser Pull Requests muss die komplette Prüfpipeline bestehen.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /requirements
     schedule:
       interval: weekly
-    # Django und die zugehörigen Typ-Pakete bleiben in der LTS-Reihe 5.2.
-    # Nur Fehlerbehebungen (5.2.x) kommen automatisch. Der Sprung zur
-    # nächsten LTS-Version ist eine eigene, geplante Aufgabe.
+    # Django und Typ-Pakete bleiben in der LTS-Reihe 5.2.
     ignore:
       - dependency-name: django
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
